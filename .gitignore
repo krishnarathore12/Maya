@@ -9,3 +9,5 @@ xcuserdata/
 models/
 build/
 Maya.dmg
+__pycache__/
+*.pyc
