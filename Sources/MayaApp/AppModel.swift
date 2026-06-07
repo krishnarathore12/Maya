@@ -31,7 +31,10 @@ struct ChatMessage: Identifiable, Equatable, Codable {
 @MainActor
 final class AppModel: ObservableObject {
     private static let logger = Logger(subsystem: "com.krishna.maya", category: "model")
-    enum EngineState {
+    enum EngineState: Equatable {
+        case checking
+        case needsDownload
+        case downloading
         case loading
         case ready
         case generating
@@ -45,7 +48,10 @@ final class AppModel: ObservableObject {
     @Published private(set) var messages: [ChatMessage] = [
         ChatMessage(author: .maya, text: "Hi, main Maya hu. Kaisa chal raha hai?"),
     ]
-    @Published private(set) var engineState: EngineState = .loading
+    @Published private(set) var engineState: EngineState = .checking
+    @Published private(set) var downloadProgress = DownloadProgress(
+        fraction: 0, downloadedGB: 0, totalGB: 0
+    )
 
     private let engine: any MayaEngine
     private var memory = UserMemory()
@@ -63,7 +69,7 @@ final class AppModel: ObservableObject {
         }
 
         Task {
-            await loadEngine()
+            await bootstrap()
         }
     }
 
@@ -91,6 +97,12 @@ final class AppModel: ObservableObject {
 
     var statusText: String {
         switch engineState {
+        case .checking:
+            "starting..."
+        case .needsDownload:
+            "setup needed"
+        case .downloading:
+            "downloading..."
         case .loading:
             "waking up..."
         case .ready:
@@ -152,6 +164,46 @@ final class AppModel: ObservableObject {
         Task {
             await loadEngine()
         }
+    }
+
+    /// Decides at launch whether a download is needed before loading the engine.
+    private func bootstrap() async {
+        if ModelInstaller.isInstalled {
+            await loadEngine()
+        } else {
+            engineState = .needsDownload
+        }
+    }
+
+    /// Drives the setup screen: download if needed, then load the engine.
+    func runSetup() async {
+        if case .needsDownload = engineState {
+            await downloadModel()  // downloadModel loads the engine on success
+            return
+        }
+        if !isReady {
+            await loadEngine()
+        }
+    }
+
+    private func downloadModel() async {
+        engineState = .downloading
+        downloadProgress = DownloadProgress(fraction: 0, downloadedGB: 0, totalGB: 0)
+        do {
+            try await ModelInstaller.download { [weak self] progress in
+                self?.downloadProgress = progress
+            }
+            await loadEngine()
+        } catch {
+            Self.logger.error("Model download failed: \(error.localizedDescription, privacy: .public)")
+            engineState = .failed(error.localizedDescription)
+        }
+    }
+
+    /// Re-attempt download + load after a failure.
+    func retrySetup() {
+        engineState = .needsDownload
+        Task { await runSetup() }
     }
 
     func reset() {
