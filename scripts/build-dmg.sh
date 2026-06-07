@@ -41,7 +41,13 @@ if [ -n "${DEVELOPER_ID:-}" ]; then
     --entitlements "$ENTITLEMENTS" --sign "$DEVELOPER_ID" "$APP"
   codesign --verify --deep --strict --verbose=2 "$APP"
 else
-  echo "WARNING: DEVELOPER_ID unset — building an unsigned app (Gatekeeper will block on other Macs)."
+  echo "No DEVELOPER_ID — applying an ad-hoc signature so the bundle seal is valid."
+  # The python tree was copied in after Xcode signed the app, breaking the seal.
+  # Re-sign the whole bundle ad-hoc so it is not flagged as "damaged".
+  codesign --force --deep --sign - "$APP"
+  codesign --verify --deep --strict --verbose=2 "$APP" || true
+  echo "NOTE: ad-hoc signed (not notarized). Recipients must strip quarantine:"
+  echo "      xattr -dr com.apple.quarantine /Applications/Maya.app"
 fi
 
 echo "Creating DMG ..."
