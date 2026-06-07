@@ -1,0 +1,35 @@
+name: Maya
+
+options:
+  bundleIdPrefix: com.krishna
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+
+targets:
+  Maya:
+    type: application
+    platform: macOS
+    sources:
+      - Sources/MayaApp
+    settings:
+      base:
+        ARCHS: arm64
+        ONLY_ACTIVE_ARCH: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.krishna.maya
+        PRODUCT_NAME: Maya
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_CFBundleIconName: AppIcon
+        INFOPLIST_KEY_CFBundleDisplayName: Maya
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.lifestyle
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: Maya lets you choose images to discuss in chat.
+        CODE_SIGN_STYLE: Automatic
+    scheme:
+      gatherCoverageData: false
+      testTargets: []

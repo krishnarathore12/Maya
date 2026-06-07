@@ -1,0 +1,77 @@
+<h2>The Maya panel — putting it together</h2>
+<p class="subtitle">Deep-night floating panel, always-on, orb in the header. Here's the resting state, the talking state, and first-run. Tell me what to adjust — nothing here is final.</p>
+
+<div class="split">
+
+  <!-- MAIN PANEL -->
+  <div class="mockup" style="max-width:300px">
+    <div class="mockup-header">Resting / chatting</div>
+    <div class="mockup-body" style="padding:0">
+      <div style="border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#15131f,#0d0b14);border:1px solid #2a2540;color:#e8e4f5;font-size:13px">
+
+        <!-- header -->
+        <div style="display:flex;align-items:center;gap:8px;padding:9px 11px;border-bottom:1px solid #ffffff14">
+          <span style="width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c08cff,#6a3cff 70%);box-shadow:0 0 12px #9a6cffcc"></span>
+          <span style="font-weight:600">Maya</span>
+          <span style="font-size:10px;color:#8d86a8;margin-left:2px">online</span>
+          <span style="margin-left:auto;color:#8d86a8">⋯</span>
+        </div>
+
+        <!-- messages -->
+        <div style="padding:11px;display:flex;flex-direction:column;gap:6px">
+          <div style="background:#221d33;border-radius:13px;padding:7px 10px;max-width:78%">arre kaisa hai! kaafi der baad aaya 😄</div>
+          <div style="background:#6a3cff;color:#fff;border-radius:13px;padding:7px 10px;max-width:78%;margin-left:auto">bas thoda busy tha</div>
+          <div style="background:#221d33;border-radius:13px;padding:7px 10px;max-width:78%">koi na, chai pe le ab ☕</div>
+        </div>
+
+        <!-- input -->
+        <div style="padding:9px 11px;border-top:1px solid #ffffff14;display:flex;gap:8px;align-items:center">
+          <input class="mock-input" placeholder="message Maya…" style="background:#1c1830;border:1px solid #322a4d;color:#e8e4f5;font-size:12px;flex:1">
+          <span style="color:#9a6cff">➤</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN: states -->
+  <div style="display:flex;flex-direction:column;gap:14px">
+
+    <!-- streaming state -->
+    <div class="mockup" style="max-width:260px">
+      <div class="mockup-header">While she's typing</div>
+      <div class="mockup-body" style="padding:11px">
+        <div style="border-radius:14px;background:linear-gradient(160deg,#15131f,#0d0b14);border:1px solid #2a2540;color:#e8e4f5;padding:11px;font-size:13px;display:flex;align-items:center;gap:10px">
+          <span style="width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d4b3ff,#6a3cff 70%);box-shadow:0 0 18px #9a6cff;animation:none"></span>
+          <span style="color:#bdb6d8">orb pulses · text streams in word by word…</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- onboarding -->
+    <div class="mockup" style="max-width:260px">
+      <div class="mockup-header">First run</div>
+      <div class="mockup-body" style="padding:11px">
+        <div style="border-radius:14px;background:linear-gradient(160deg,#15131f,#0d0b14);border:1px solid #2a2540;color:#e8e4f5;padding:13px;font-size:13px;text-align:center">
+          <div style="width:40px;height:40px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c08cff,#6a3cff 70%);box-shadow:0 0 16px #9a6cffcc"></div>
+          <div style="margin-bottom:9px">hi! main Maya hu — tumhara naam?</div>
+          <input class="mock-input" placeholder="your name" style="background:#1c1830;border:1px solid #322a4d;color:#e8e4f5;font-size:12px">
+          <div style="font-size:10px;color:#8d86a8;margin-top:7px">then: age · gender · (skippable)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ··· menu -->
+    <div class="mockup" style="max-width:260px">
+      <div class="mockup-header">⋯ menu</div>
+      <div class="mockup-body" style="padding:11px">
+        <div style="border-radius:12px;background:#1c1830;border:1px solid #322a4d;color:#e8e4f5;padding:6px;font-size:12px">
+          <div style="padding:5px 8px">🆕 New chat <span style="color:#8d86a8">(reset)</span></div>
+          <div style="padding:5px 8px">⚙️ Settings <span style="color:#8d86a8">(temp, context)</span></div>
+          <div style="padding:5px 8px">📌 Keep on top</div>
+          <div style="padding:5px 8px">✕ Quit</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
