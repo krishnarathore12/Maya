@@ -17,6 +17,22 @@ targets:
     platform: macOS
     sources:
       - Sources/MayaApp
+      - path: maya_bridge.py
+        buildPhase: resources
+      - path: maya_download.py
+        buildPhase: resources
+    postBuildScripts:
+      - name: Embed Python runtime
+        basedOnDependencyAnalysis: false
+        script: |
+          set -e
+          # Copy the relocatable Python tree (preserving structure) into the
+          # app's Resources for Release builds, when build/python exists.
+          if [ "$CONFIGURATION" = "Release" ] && [ -d "$SRCROOT/build/python" ]; then
+            DEST="$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/python"
+            rm -rf "$DEST"
+            /usr/bin/rsync -a "$SRCROOT/build/python/" "$DEST/"
+          fi
     settings:
       base:
         ARCHS: arm64

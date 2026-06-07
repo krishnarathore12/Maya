@@ -38,9 +38,16 @@ actor PythonMayaEngine: MayaEngine {
         let stdinPipe = Pipe()
         let stdoutPipe = Pipe()
         let stderrPipe = Pipe()
-        process.executableURL = Self.uvExecutable
-        process.arguments = ["run", "--script", Self.bridgeScript.path]
-        process.currentDirectoryURL = Self.projectDirectory
+        guard let script = AppPaths.bridgeScript else {
+            throw MayaEngineError.worker("Bridge script not found.")
+        }
+        let invocation = AppPaths.pythonInvocation(forScript: script)
+        process.executableURL = invocation.executable
+        process.arguments = invocation.arguments
+        process.currentDirectoryURL = script.deletingLastPathComponent()
+        var environment = ProcessInfo.processInfo.environment
+        environment["MAYA_MODEL_DIR"] = AppPaths.modelDirectory.path
+        process.environment = environment
         process.standardInput = stdinPipe
         process.standardOutput = stdoutPipe
         process.standardError = stderrPipe
@@ -233,24 +240,6 @@ actor PythonMayaEngine: MayaEngine {
         input = nil
     }
 
-    private static var projectDirectory: URL {
-        URL(filePath: #filePath)
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
-            .deletingLastPathComponent()
-    }
-
-    private static var bridgeScript: URL {
-        projectDirectory.appending(path: "maya_bridge.py")
-    }
-
-    private static var uvExecutable: URL {
-        let homebrew = URL(filePath: "/opt/homebrew/bin/uv")
-        if FileManager.default.isExecutableFile(atPath: homebrew.path) {
-            return homebrew
-        }
-        return URL(filePath: "/usr/local/bin/uv")
-    }
 }
 
 enum MayaEngineError: LocalizedError {

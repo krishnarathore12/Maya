@@ -58,9 +58,20 @@ struct RootView: View {
 
     var body: some View {
         ZStack {
-            if profile.hasCompletedOnboarding || showChat {
+            if (profile.hasCompletedOnboarding && model.engineState != .needsDownload
+                && model.engineState != .downloading) || showChat {
                 PanelView(model: model)
                     .transition(.opacity)
+            } else if profile.hasCompletedOnboarding {
+                // Returning user whose model still needs downloading.
+                SetupDownloadView(model: model) {
+                    withAnimation(.easeInOut(duration: 0.4)) { showChat = true }
+                }
+                .frame(width: 320, height: 520)
+                .background(PanelBackground(showsDots: false))
+                .clipShape(RoundedRectangle(cornerRadius: 16))
+                .preferredColorScheme(.dark)
+                .transition(.opacity)
             } else {
                 OnboardingFlow(model: model, profile: profile) {
                     profile.complete()
@@ -225,31 +236,32 @@ private struct SetupDownloadView: View {
     @ObservedObject var model: AppModel
     var onDone: () -> Void
 
-    @State private var progress: Double = 0
-    private let timer = Timer.publish(every: 0.08, on: .main, in: .common).autoconnect()
-
-    private let totalGB = 10.0
-
     var body: some View {
         VStack(spacing: 0) {
             Spacer()
 
-            DownloadDots(progress: progress)
+            DownloadDots(progress: displayProgress)
                 .frame(height: 150)
                 .padding(.horizontal, 28)
 
             VStack(spacing: 6) {
                 if model.hasFailed {
-                    Text("Download failed")
+                    Text("Setup failed")
                         .font(.system(size: 15, weight: .semibold))
-                    Text("Couldn't set up the model.")
+                    Text("Couldn't download the model.")
                         .font(.system(size: 12))
                         .foregroundStyle(.secondary)
-                } else {
+                } else if model.engineState == .downloading {
                     Text("Downloading Maya…")
                         .font(.system(size: 15, weight: .semibold))
-                    Text("\(String(format: "%.1f", progress * totalGB)) / \(Int(totalGB)) GB · \(Int(progress * 100))%")
+                    Text(sizeLine)
                         .font(.system(size: 12, design: .monospaced))
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("Waking up Maya…")
+                        .font(.system(size: 15, weight: .semibold))
+                    Text("Loading the model")
+                        .font(.system(size: 12))
                         .foregroundStyle(.secondary)
                 }
             }
@@ -258,10 +270,7 @@ private struct SetupDownloadView: View {
             Spacer()
 
             if model.hasFailed {
-                Button {
-                    progress = 0
-                    model.retryLoading()
-                } label: {
+                Button(action: model.retrySetup) {
                     Text("Retry")
                         .font(.system(size: 15, weight: .semibold))
                         .frame(maxWidth: .infinity)
@@ -274,18 +283,26 @@ private struct SetupDownloadView: View {
                 .padding(.bottom, 24)
             }
         }
-        .onReceive(timer) { _ in advance() }
+        .task {
+            await model.runSetup()
+            if model.isReady { onDone() }
+        }
+        .onChange(of: model.isReady) {
+            if model.isReady { onDone() }
+        }
     }
 
-    private func advance() {
-        guard !model.hasFailed else { return }
-        // Ease toward 90% while loading; complete to 100% once the engine is ready.
-        let target = model.isReady ? 1.0 : 0.9
-        progress += (target - progress) * 0.05
-        if model.isReady && progress > 0.995 {
-            progress = 1.0
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { onDone() }
+    private var displayProgress: Double {
+        switch model.engineState {
+        case .downloading: return model.downloadProgress.fraction
+        case .loading, .ready: return 1.0
+        default: return model.downloadProgress.fraction
         }
+    }
+
+    private var sizeLine: String {
+        let p = model.downloadProgress
+        return "\(String(format: "%.1f", p.downloadedGB)) / \(String(format: "%.0f", p.totalGB)) GB · \(Int(p.fraction * 100))%"
     }
 }
 
