@@ -21,7 +21,9 @@ from mlx_vlm.vision_cache import VisionFeatureCache
 
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(HERE, "models", "gemma-4-12B-it-qat-4bit")
+MODEL_PATH = os.environ.get("MAYA_MODEL_DIR") or os.path.join(
+    HERE, "models", "gemma-4-12B-it-qat-4bit"
+)
 
 MAX_CONTEXT = 8192
 
