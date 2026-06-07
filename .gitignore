@@ -7,3 +7,4 @@ xcuserdata/
 
 # The model is local and too large for source control.
 models/
+build/
