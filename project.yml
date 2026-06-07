@@ -17,6 +17,13 @@ targets:
     platform: macOS
     sources:
       - Sources/MayaApp
+      - path: maya_bridge.py
+        buildPhase: resources
+      - path: maya_download.py
+        buildPhase: resources
+      - path: build/python
+        buildPhase: resources
+        optional: true
     settings:
       base:
         ARCHS: arm64

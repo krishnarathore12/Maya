@@ -15,6 +15,8 @@
 		3730F0C86E31B32F8531772D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8EDA02E59D1F4457092BE269 /* Assets.xcassets */; };
 		6BD3B8BCFFF3DB0C47976BED /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68FDD8B03F04414E9A957C40 /* AppModel.swift */; };
 		71F6AFD57B16E5D54BD8DF18 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A0CAF5C97A492AC9F048357 /* Persistence.swift */; };
+		796B45AE72224819B73E1301 /* maya_download.py in Resources */ = {isa = PBXBuildFile; fileRef = FF104F31560A5B07667B03D4 /* maya_download.py */; };
+		B2CEF2B1338A9AC8FBFDE775 /* maya_bridge.py in Resources */ = {isa = PBXBuildFile; fileRef = 6C7378ACC37BAF7EEA1D0A88 /* maya_bridge.py */; };
 		DF9380AC5C668981893C341C /* MayaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 385D90B157BB4F308ACB82B5 /* MayaApp.swift */; };
 /* End PBXBuildFile section */
 
@@ -23,12 +25,14 @@
 		385D90B157BB4F308ACB82B5 /* MayaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MayaApp.swift; sourceTree = "<group>"; };
 		4A0CAF5C97A492AC9F048357 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
 		68FDD8B03F04414E9A957C40 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		6C7378ACC37BAF7EEA1D0A88 /* maya_bridge.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = maya_bridge.py; sourceTree = "<group>"; };
 		6D42D0218FE4AE453430C6D8 /* ModelInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelInstaller.swift; sourceTree = "<group>"; };
 		8EDA02E59D1F4457092BE269 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		BE91807841C1F8AF9E7C95DB /* Maya.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Maya.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CFE791DA3F526645AE295E64 /* MayaEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MayaEngine.swift; sourceTree = "<group>"; };
 		DBEB9868369002ED7EFD976E /* AppPaths.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPaths.swift; sourceTree = "<group>"; };
 		F47099D3956EA71CE3D312C1 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		FF104F31560A5B07667B03D4 /* maya_download.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = maya_download.py; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -67,6 +71,8 @@
 		E6B7D5CF9EC2754CBDE6C2DC = {
 			isa = PBXGroup;
 			children = (
+				6C7378ACC37BAF7EEA1D0A88 /* maya_bridge.py */,
+				FF104F31560A5B07667B03D4 /* maya_download.py */,
 				65B70DA27139BC5662FF2274 /* Sources */,
 				3B771062E877FE218EBD9DCC /* Products */,
 			);
@@ -132,6 +138,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				3730F0C86E31B32F8531772D /* Assets.xcassets in Resources */,
+				B2CEF2B1338A9AC8FBFDE775 /* maya_bridge.py in Resources */,
+				796B45AE72224819B73E1301 /* maya_download.py in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
